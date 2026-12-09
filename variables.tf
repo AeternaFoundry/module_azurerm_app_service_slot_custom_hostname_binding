@@ -7,6 +7,10 @@ Required:
 Optional:
     - ssl_state
     - thumbprint
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
 EOT
 
   type = map(object({
@@ -14,6 +18,11 @@ EOT
     hostname            = string
     ssl_state           = optional(string)
     thumbprint          = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
