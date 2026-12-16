@@ -27,10 +27,18 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.app_service_slot_custom_hostname_bindings : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.app_service_slot_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.app_service_slot_custom_hostname_bindings : (
         v.ssl_state == null || (contains(["IpBasedEnabled", "SniEnabled"], v.ssl_state))
       )
     ])
-    error_message = "must be one of: IpBasedEnabled, SniEnabled"
+    error_message = "must be one of: \"IpBasedEnabled\", \"SniEnabled\""
   }
   validation {
     condition = alltrue([
@@ -40,6 +48,5 @@ EOT
     ])
     error_message = "must not be empty"
   }
-  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
